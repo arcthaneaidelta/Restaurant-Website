@@ -1,0 +1,114 @@
+@import 'leaflet/dist/leaflet.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --color-ivory: #F7F5EF;
+    --color-linen: #EFEBE2;
+    --color-charcoal: #292C27;
+    --color-muted: #74776C;
+    --color-olive: #59664D;
+    --color-terracotta: #B8795D;
+    --color-stone: #DDD9CF;
+    --color-forest: #303A31;
+  }
+
+  html, body {
+    scroll-behavior: smooth;
+    background-color: #F7F5EF;
+    color: #292C27;
+    font-family: 'Manrope', system-ui, -apple-system, sans-serif;
+    overflow-x: clip;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+
+  h1, h2, h3, h4, .font-editorial {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-feature-settings: 'liga' 1, 'kern' 1;
+  }
+}
+
+/* Editorial underline hover utility */
+.editorial-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.editorial-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -3px;
+  width: 100%;
+  height: 1px;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.editorial-link:hover::after,
+.editorial-link:focus-visible::after {
+  transform: scaleX(1);
+}
+
+/* Custom Leaflet refinement */
+.leaflet-container {
+  font-family: 'Manrope', sans-serif !important;
+  background-color: #EFEBE2 !important;
+}
+
+.hearth-map-marker {
+  background: transparent;
+  border: none;
+}
+
+.leaflet-popup-content-wrapper {
+  background-color: #F7F5EF !important;
+  color: #292C27 !important;
+  border: 1px solid #DDD9CF !important;
+  border-radius: 2px !important;
+  box-shadow: 0 12px 30px -10px rgba(41, 44, 39, 0.14) !important;
+  padding: 2px !important;
+}
+
+.leaflet-popup-tip {
+  background-color: #F7F5EF !important;
+}
+
+/* Subtle warm photographic treatment */
+.editorial-photo {
+  filter: saturate(0.92) contrast(1.02);
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #EFEBE2;
+}
+::-webkit-scrollbar-thumb {
+  background: #C5C0B4;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #74776C;
+}
